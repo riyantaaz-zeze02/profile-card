@@ -4,8 +4,95 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>profile-card</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- background decoration -->`
+    <div class="bg-blob bg-blob--1" aria-hidden="true"></div>
+    <div class="bg-blob bg-blob--2" aria-hidden="true"></div>
+    <!-- profile card -->
+    <main>
+        <article class="">
+            <!-- header -->
+            <div class="card-header">
+                <!-- avatar -->
+                <div class="avatar-werp">
+                    <div class="avatar" id="avatarInstal">
+
+                    </div>
+                    <span class="avatar-status" title="Available to work"></span>
+                </div>
+                <!-- name and job -->
+                <div class="card-intro">
+                    <h1 class="card-name" id="profileName"></h1>
+                    <p class="card-role" id="profileRole"></p>
+                </div>
+                <!-- badge and location -->
+                <div class="card-location" id="profileLocation">
+                    <span class="icon" aria-hidden="true"></span>
+                    <span id="locationText"></span>
+                </div>
+            </div>
+
+            <!-- driver -->
+            <hr class="card-driver">
+
+            <!-- bio -->
+            <section class="card-bio" aria-label="about me">
+                <p id="profileBio"></p>
+            </section>
+
+            <!-- skills -->
+            <section class="card-skills" aria-label="skills">
+                <h2 class="section-lable">Skills</h2>
+                <ul class="skills-list" id="skillsList" role="list">
+
+                </ul>
+            </section>
+
+            <!-- stats -->
+            <section class="card-stats" aria-label="statistics">
+                <div class="stat">
+                    <span class="stat-value" id="statProject">0</span>
+                    <span class="stat-label">Projects</span>
+                </div>
+                <div class="stat-driver" aria-hidden="true"></div>
+                <div class="stat">
+                    <span class="stat-value" id="stateWeeks">0</span>
+                    <span class="stat-label">Weeks Learning</span>
+                </div>
+                <div class="stat-driver" aria-hidden="true"></div>
+                <div class="stat">
+                    <span class="stat-value" id="statGoal">0</span>
+                    <span class="stat-label">Target Year</span>
+                </div>
+            </section>
+
+            <hr class="card-driver">
+            
+            <!-- social links -->
+            <section class="card-links" aria-label="social media links">
+                <h2 class="section-lable">Find Me</h2>
+                <ul class="links-list" id="linksList" role="list">
+
+                </ul>
+            </section>
+
+            <!-- footer card -->
+            <footer class="card-footer">
+                <span class="footer-text" id="footerText">
+                    
+                </span>
+                <button   class="btn-copy" id="btnCopy" title="copy email">
+                    <span class="btn-copy_icon" aria-hidden="true">📋</span>
+                    <span class="btn-copy_label">Copy Email</span>
+                </button>
+            </footer>
+
+        </article>
+    </main>
+    <script src="js/app.js"></script>
+    <script src="js/data.js"></script>
     
 </body>
 </html>
