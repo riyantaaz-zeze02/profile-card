@@ -1,0 +1,481 @@
+:root {
+    /* Warna */
+  --color-bg:           #0D0D14;
+  --color-card:         #16161F;
+  --color-card-border:  #22223A;
+  --color-text-primary: #EEEEF5;
+  --color-text-muted:   #7A7A9A;
+  --color-accent:       #7C6AFA;
+  --color-accent-glow:  rgba(124, 106, 250, 0.25);
+  --color-accent-soft:  rgba(124, 106, 250, 0.12);
+  --color-success:      #22C55E;
+  --color-divider:      rgba(255, 255, 255, 0.06);
+
+  /* Font */
+  --font-body:  'Plus Jakarta Sans', sans-serif;
+  --font-mono:  'JetBrains Mono', monospace;
+
+  /* Ukuran */
+  --radius-card:   20px;
+  --radius-pill:   99px;
+  --radius-sm:     8px;
+
+  /* Bayangan */
+  --shadow-card:   0 25px 60px rgba(0, 0, 0, 0.5);
+  --shadow-glow:   0 0 40px var(--color-accent-glow);
+
+  /* Transisi */
+  --transition:    0.25s ease;
+
+}
+
+*::before,
+*::after {
+    box-sizing : border-box;
+    margin : 0;
+    padding : 0;
+}
+
+ul {
+    list-style : none;
+}
+
+a {
+    text-decoration : none;
+    color : inherit;
+}
+
+button {
+    cursor : pointer;
+    background : none;
+    border : none;
+    font-family: inherit;
+}
+
+/* base / global */
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow-x: hidden;
+
+  /* Anti-aliasing teks agar lebih halus */
+  -webkit-font-smoothing: antialiased;
+}
+
+.bg-blob {
+  position: fixed;       
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;  
+  z-index: 0;            
+}
+
+.bg-blob--1 {
+  width: 400px;
+  height: 400px;
+  background: rgba(124, 106, 250, 0.08);
+  top: -100px;
+  right: -100px;
+}
+
+.bg-blob--2 {
+  width: 300px;
+  height: 300px;
+  background: rgba(34, 197, 94, 0.05);
+  bottom: -80px;
+  left: -80px;
+}
+
+
+.wrapper {
+  width: 100%;
+  max-width: 420px; /* lebar maksimum kartu */
+  position: relative;
+  z-index: 1;       /* di atas bg-blob */
+}
+
+
+.card {
+  background: var(--color-card);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-card);
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+
+  /* Animasi masuk saat halaman dibuka */
+  animation: fadeSlideUp 0.5s ease both;
+}
+
+/* Efek hover: sedikit naik + bayangan glow */
+.card:hover {
+  box-shadow: var(--shadow-card), var(--shadow-glow);
+  transform: translateY(-2px);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.card-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.avatar-wrap {
+  position: relative;   /* untuk posisi titik status */
+  display: inline-block;
+}
+
+.avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+
+  /* Gradient sebagai background avatar */
+  background: linear-gradient(135deg, #7C6AFA, #A78BFA);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 28px;
+  font-weight: 700;
+  color: white;
+
+  /* Cincin border di sekitar avatar */
+  box-shadow: 0 0 0 3px var(--color-card),
+              0 0 0 5px var(--color-accent);
+}
+
+.avatar-status {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  width: 14px;
+  height: 14px;
+  background: var(--color-success);
+  border-radius: 50%;
+  border: 2px solid var(--color-card);
+
+  /* Animasi berdenyut */
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.card-name {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.card-role {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-accent);
+  letter-spacing: 0.05em;
+  margin-top: 4px;
+}
+
+
+.card-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+}
+
+.card-location .icon {
+  font-size: 12px;
+}
+
+.card-location .icon::before {
+  content: "📍";
+}
+
+.card-divider {
+  border: none;                     
+  border-top: 1px solid var(--color-divider);
+  margin: 20px 0;
+}
+
+.card-bio {
+  margin-bottom: 20px;
+}
+
+.card-bio p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 10px;
+}
+
+.card-skills {
+  margin-bottom: 20px;
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;  
+  gap: 8px;
+}
+
+.skill-item {
+  animation: fadeInUp 0.5s ease both;
+}
+
+.skill-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-soft);
+  color: #A78BFA;
+  border: 1px solid rgba(124, 106, 250, 0.2);
+
+  /* Animasi hover */
+  transition: background var(--transition), transform var(--transition);
+}
+
+.skill-tag:hover {
+  background: rgba(124, 106, 250, 0.22);
+  transform: translateY(-1px);
+}
+
+.card-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin-bottom: 20px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-sm);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.stat-value {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 10px;
+  color: var(--color-text-muted);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Garis vertikal pemisah antar stat */
+.stat-divider {
+  width: 1px;
+  height: 32px;
+  background: var(--color-divider);
+}
+
+.card-links {
+  margin-bottom: 20px;
+}
+
+.link-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.link-item {
+  animation: fadeInUp 0.6s ease both;
+}
+
+/* Setiap link sosial */
+.link-item a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-card-border);
+  background: rgba(255, 255, 255, 0.02);
+  font-size: 13px;
+  color: var(--color-text-muted);
+
+  transition: background var(--transition),
+              border-color var(--transition),
+              color var(--transition),
+              transform var(--transition);
+}
+
+/* Hover: warna berubah dan sedikit geser */
+.link-item a:hover {
+  background: var(--color-accent-soft);
+  border-color: rgba(124, 106, 250, 0.3);
+  color: var(--color-text-primary);
+  transform: translateX(4px);
+}
+
+.link-item__icon {
+  font-size: 16px;
+  width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.link-item__label {
+  font-weight: 500;
+}
+
+/* Panah di kanan, auto margin mendorong ke sisi kanan */
+.link-item__arrow {
+  margin-left: auto;
+  font-size: 11px;
+  opacity: 0.4;
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.link-item a:hover .link-item__arrow {
+  opacity: 1;
+  transform: translateX(2px);
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.card-footer-text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-muted);
+
+  /* Potong teks jika terlalu panjang */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Tombol salin email */
+.btn-copy {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-soft);
+  border: 1px solid rgba(124, 106, 250, 0.25);
+  color: #A78BFA;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+
+  transition: background var(--transition),
+              transform var(--transition);
+}
+
+.btn-copy:hover {
+  background: rgba(124, 106, 250, 0.22);
+  transform: scale(1.03);
+}
+
+/* State "berhasil disalin" */
+.btn-copy.copied {
+  background: rgba(34, 197, 94, 0.12);
+  border-color: rgba(34, 197, 94, 0.3);
+  color: var(--color-success);
+}
+
+
+/* Denyutan titik status online */
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+ 
+
+/* Animasi masuk untuk skills dan links */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+} }
+  50% {
+    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
+  }
+}
+
+/* Skill tag muncul satu per satu (delay diset via JS) */
+@keyframes tagAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.skill-tag {
+  animation: tagAppear 0.3s ease both;
+}
+
+
+/* ─────────────────────────────────────
+   19. RESPONSIVE
+   Layar kecil (HP) sudah di-handle di atas.
+   Tablet ke atas: kartu sedikit lebih besar.
+───────────────────────────────────── */
+@media (min-width: 480px) {
+  .card {
+    padding: 32px;
+  }
+
+  .card-name {
+    font-size: 26px;
+  }
+
+  .avatar {
+    width: 90px;
+    height: 90px;
+    font-size: 32px;
+  }
+}
